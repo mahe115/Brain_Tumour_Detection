@@ -4,7 +4,7 @@ This project is an upgraded version of the my previous Brain Tumor Detection Sys
 
 ## 🚀 Project Overview
 
-Brain tumors can be life-threatening if not diagnosed early. This application aims to assist radiologists and medical practitioners by automating the detection of brain tumors from MRI scans using the **YOLOv8 model**. The web application highlights tumor regions and provides classification feedback with detection accuracy.
+Brain tumors can be life-threatening if not diagnosed early. This application aims to assist radiologists and medical practitioners by automating the detection of brain tumors from MRI scans using the **YOLOv8 model**. The web application highlights tumor regions and provides classification feedback with model confidence.
 
 ## 🎯 Key Features
 
@@ -34,7 +34,7 @@ Brain tumors can be life-threatening if not diagnosed early. This application ai
 Upon uploading an image and clicking **"Click For Result"**, the application displays:
 - The original image
 - The annotated image with tumor detection (if present)
-- A styled result box indicating tumor type and detection accuracy
+- A styled result box indicating tumor type and model confidence
 ## Performance Graph
 
 Below is Performance  graph details obtained during the training of our model:
@@ -42,12 +42,12 @@ Below is Performance  graph details obtained during the training of our model:
 ![Performance Graph](https://github.com/mahe115/Brain_Tumour_Detection/blob/e577bdf8ee371298d3aacfc0f535d667a01383c5/Perfromance%20and%20output%20images/results.png)
 
 ## Example Output:
-- Detected: Glioma with accuracy: 82.24%
+- Detected: Glioma with model confidence: 82.24%
 
 ![Loss Function Graph](https://github.com/mahe115/Brain_Tumour_Detection/blob/8c29cbccf6234ee22f0172cd60b466ab11583cba/Perfromance%20and%20output%20images/Screenshot%20(405).png)
 
 
-- No tumor detected in the uploaded MRI image.
+- No detection above the configured threshold. This does not establish absence of a tumor.
 
 ![Loss Function Graph](https://github.com/mahe115/Brain_Tumour_Detection/blob/8c29cbccf6234ee22f0172cd60b466ab11583cba/Perfromance%20and%20output%20images/Screenshot%20(406).png)
 
@@ -78,10 +78,11 @@ The YOLOv8 model was trained using a curated and annotated dataset of MRI brain 
   - Epochs: 50
   - Input size: 640x640
   - Batch size: 16
-  - Optimizer: SGD
+  - Optimizer: auto (see saved args.yaml)
   - Learning rate scheduler for dynamic learning rates
 
-Training was conducted using Ultralytics’ YOLOv8 framework with GPU acceleration. The model achieved over **98% accuracy** in detecting and classifying tumors like **Glioma, Meningioma, Pituitary Tumor**, and **No Tumor**.
+Training was conducted using Ultralytics’ YOLOv8 framework with GPU acceleration. The committed validation results for the 50-epoch YOLOv8n detection run show **96.72% mAP@0.50**, **80.26% mAP@0.50:0.95**, precision 95.07% and recall 94.17% at the final epoch. These are bounding-box detection metrics, not image-level classification accuracy. The notebook's training and validation image counts are 4,737 and 512 respectively; the best-checkpoint summary reports 512 validation images and 554 annotated instances. See [evaluation evidence](evaluation/README.md). This educational prototype is not clinically validated. The previously mentioned CNN classification statistics require a separate classification artifact.
 
 > **Access the earlier CNN-based training notebook for reference or comparison**:  
 > [Kaggle Notebook - Brain Tumor Classification (CNN Approach)](https://www.kaggle.com/code/mahendranb7/brain-tumour-classification?rvi=1)
+
