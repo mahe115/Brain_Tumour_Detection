@@ -58,6 +58,8 @@ st.markdown("""
 # Centered title
 st.markdown('<div class="center-title"><h1>Brain Tumor Detection System</h1></div>', unsafe_allow_html=True)
 
+st.caption('Research prototype only. Detection confidence is not diagnostic accuracy or medical advice.')
+
 # Load model
 model = YOLO("Brain_tumour_models1.pt")
 
@@ -94,14 +96,15 @@ if uploaded_file is not None:
                         cls_id = int(box.cls[0])
                         conf = float(box.conf[0])
                         label = model.names[cls_id].capitalize()
-                        accuracy = f"{conf * 100:.2f}%"
+                        confidence = f"{conf * 100:.2f}%"
                         css_class = "no-tumor" if label.lower() == "no tumor" else "tumor"
-                        html = f'<div class="result-box {css_class}">Detected: <strong>{label}</strong> with accuracy: <strong>{accuracy}</strong></div>'
+                        html = f'<div class="result-box {css_class}">Detected: <strong>{label}</strong> with model confidence: <strong>{confidence}</strong></div>'
                         st.markdown(html, unsafe_allow_html=True)
                 else:
-                    html = '<div class="result-box no-tumor">No tumor detected in the uploaded MRI image.</div>'
+                    html = '<div class="result-box">No detection above the configured threshold. This does not rule out a tumor.</div>'
                     st.markdown(html, unsafe_allow_html=True)
 
     os.remove(temp_image_path)
 else:
     st.info("📤 Please upload a valid MRI image.")
+
