@@ -26,7 +26,7 @@ for img_path in image_paths:
         # Annotated image (with bounding boxes)
         annotated_img = result.plot()
 
-        # Display the image
+        # display the image
         cv2.imshow("Detection", annotated_img)
         cv2.waitKey(0)
 
